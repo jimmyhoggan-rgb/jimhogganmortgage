@@ -5,7 +5,25 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="Send Jim Hoggan a listing link or address and a few basics — get the real monthly cost of that home, personally, usually the same day. No call center, no teaser rates. NMLS #284263.">
 <title>The Real Number | Jim Hoggan Mortgage | NMLS #284263</title>
-<!-- rn-v4 -->
+<!-- rn-v5 -->
+<link rel="canonical" href="https://www.jimhogganmortgage.com/real-number">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Jim Hoggan Mortgage">
+<meta property="og:title" content="The Real Number | What that home would really cost you">
+<meta property="og:description" content="Send Jim Hoggan a listing link or address. He looks at it personally and sends back what owning that home could really cost, usually the same day.">
+<meta property="og:url" content="https://www.jimhogganmortgage.com/real-number">
+<meta property="og:image" content="https://www.jimhogganmortgage.com/real-number-preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-7THL13R7EX"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag("js", new Date());
+  gtag("config", "G-7THL13R7EX");
+</script>
 <style>
   :root{
     --navy:#12263f;
@@ -39,6 +57,21 @@
   .rn-sub{
     font-family:Arial,Helvetica,sans-serif;font-size:16px;
     color:#cfd8e3;margin-bottom:34px;max-width:560px;
+  }
+  .rn-me{
+    display:flex;align-items:center;gap:16px;
+    margin:-10px 0 30px;
+  }
+  .rn-me img{
+    width:76px;height:76px;border-radius:50%;object-fit:cover;flex:none;
+    border:2px solid var(--gold);background:var(--navy-deep);
+  }
+  .rn-me-name{font-size:18px;color:#fff;line-height:1.3}
+  .rn-me-line{font-family:Arial,Helvetica,sans-serif;font-size:14px;color:#cfd8e3;line-height:1.45}
+  .rn-group{
+    font-family:Arial,Helvetica,sans-serif;font-size:12px;letter-spacing:.14em;
+    text-transform:uppercase;color:#8b9bb0;margin:26px 0 14px;
+    padding-top:20px;border-top:1px solid rgba(201,162,39,.2);
   }
   form.rn-form{
     background:var(--navy-deep);
@@ -108,8 +141,9 @@
      Notes for review:
      - No rates, APRs, or payment figures appear anywhere on this page.
      - No portal/brand names (no "Zillow" etc.) in any copy.
-     - Form collects: listing link, down payment, credit range,
-       occupancy, name, phone, email. Income deliberately excluded.
+     - Form collects: who's asking (buyer/agent), listing link, property
+       type, down payment, credit range, occupancy, military service,
+       first-time buyer, name, phone, email. Income deliberately excluded.
      - TCPA consent language sits directly under the button.
      - Netlify form with honeypot spam field.
      ============================================================ -->
@@ -122,6 +156,14 @@
       I'll look at it personally and send you a real-world estimate of what owning that home
       could look like &mdash; no application, no obligation.</p>
 
+    <div class="rn-me">
+      <img src="/jim-hoggan.jpg" alt="Jim Hoggan, Mortgage Loan Originator" width="76" height="76">
+      <div>
+        <div class="rn-me-name">Jim Hoggan</div>
+        <div class="rn-me-line">31 years in Utah mortgages. I read and answer every one of these myself.</div>
+      </div>
+    </div>
+
     <form class="rn-form" method="POST" name="real-number" data-netlify="true" netlify-honeypot="company">
       <input type="hidden" name="form-name" value="real-number">
       <div class="rn-hp">
@@ -129,8 +171,29 @@
       </div>
 
       <div class="rn-field">
+        <label for="rn-who">Who's asking?</label>
+        <select id="rn-who" name="asking_as" required>
+          <option value="">Select one</option>
+          <option>I'm the buyer</option>
+          <option>I'm a real estate agent asking for a client</option>
+        </select>
+      </div>
+
+      <div class="rn-field">
         <label for="rn-link">The home (listing link or address)</label>
-        <input type="text" id="rn-link" name="listing_link_or_address" placeholder="Paste a Zillow/listing link, or type the property address" required>
+        <input type="text" id="rn-link" name="listing_link_or_address" placeholder="Paste a listing link, or type the property address" required>
+      </div>
+
+      <div class="rn-field">
+        <label for="rn-type">Type of property</label>
+        <select id="rn-type" name="property_type" required>
+          <option value="">Select one</option>
+          <option>Single-family home</option>
+          <option>Condo</option>
+          <option>Townhome</option>
+          <option>Duplex, triplex or fourplex</option>
+          <option>Not sure</option>
+        </select>
       </div>
 
       <div class="rn-two">
@@ -146,7 +209,7 @@
           </select>
         </div>
         <div class="rn-field">
-          <label for="rn-credit">Credit range (your best guess)</label>
+          <label for="rn-credit">Credit range (best guess)</label>
           <select id="rn-credit" name="credit_range" required>
             <option value="">Select one</option>
             <option>740 or above</option>
@@ -160,10 +223,10 @@
       </div>
 
       <div class="rn-field">
-        <label for="rn-occ">How will you use the home?</label>
+        <label for="rn-occ">How will the home be used?</label>
         <select id="rn-occ" name="occupancy" required>
           <option value="">Select one</option>
-          <option>I'll live there</option>
+          <option>Primary home (living there)</option>
           <option>Second home</option>
           <option>Investment / rental</option>
         </select>
@@ -171,7 +234,30 @@
 
       <div class="rn-two">
         <div class="rn-field">
-          <label for="rn-name">Name</label>
+          <label for="rn-mil">Military service (buyer or spouse)?</label>
+          <select id="rn-mil" name="military_service" required>
+            <option value="">Select one</option>
+            <option>No</option>
+            <option>Yes, veteran or active duty</option>
+            <option>Not sure</option>
+          </select>
+        </div>
+        <div class="rn-field">
+          <label for="rn-fthb">First-time home buyer?</label>
+          <select id="rn-fthb" name="first_time_buyer" required>
+            <option value="">Select one</option>
+            <option>Yes</option>
+            <option>No</option>
+            <option>Not sure</option>
+          </select>
+        </div>
+      </div>
+
+      <p class="rn-group rn-row">Where should I send it?</p>
+
+      <div class="rn-two">
+        <div class="rn-field">
+          <label for="rn-name">Your name</label>
           <input type="text" id="rn-name" name="name" required>
         </div>
         <div class="rn-field">
@@ -191,6 +277,7 @@
         <p class="rn-success-head">Got it &mdash; it&rsquo;s on my desk.</p>
         <p>Your request came straight to me. I&rsquo;ll look at the home and the details you shared and reply
         personally &mdash; usually the same day, always within one business day.</p>
+        <p>Need it faster? Text me at <a href="sms:8012444261" style="color:var(--gold-soft);font-weight:bold">801-244-4261</a>.</p>
         <p>&mdash; Jim</p>
       </div>
       <div class="rn-draft-note" id="rn-draft-note" hidden>
@@ -289,6 +376,7 @@
       if(r.ok){
         form.querySelectorAll('.rn-field, .rn-row, .rn-btn').forEach(function(el){ el.style.display='none'; });
         document.getElementById('rn-success').hidden = false;
+        if (typeof gtag === 'function') { gtag('event', 'generate_lead', { form_name: 'real-number' }); }
       } else { throw new Error('bad status'); }
     }).catch(function(){
       btn.disabled = false; btn.textContent = 'Show me the real number';
